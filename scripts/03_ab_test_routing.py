@@ -30,6 +30,7 @@ from databricks.sdk.service.serving import (
 from tabulate import tabulate
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "lib"))
+from databricks_auth import openai_api_key, openai_client_base_url, workspace_host_url
 from uc_model_version import resolve_latest_ready_model_version
 
 
@@ -149,8 +150,8 @@ def send_ab_test_requests(config: dict, count: int = 20):
     endpoint_name = config["endpoints"]["ab_test"]
 
     client = OpenAI(
-        base_url=f"{config['workspace_host']}/serving-endpoints",
-        api_key=config.get("databricks_token") or None,
+        base_url=openai_client_base_url(config),
+        api_key=openai_api_key(config),
     )
 
     print(f"\n--- Sending {count} requests through A/B endpoint ---")
@@ -224,7 +225,7 @@ def main():
 
     if not args.skip_create:
         sdk_client = WorkspaceClient(
-            host=config["workspace_host"],
+            host=workspace_host_url(config),
             profile=config.get("databricks_cli_profile"),
             token=config.get("databricks_token") or None,
         )

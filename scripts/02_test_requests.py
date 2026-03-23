@@ -12,11 +12,16 @@ Usage:
 """
 
 import argparse
+import sys
 import time
+from pathlib import Path
 import yaml
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from openai import OpenAI
 from tabulate import tabulate
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "lib"))
+from databricks_auth import openai_api_key, openai_client_base_url
 
 
 def load_config(config_path: str) -> dict:
@@ -170,10 +175,12 @@ def main():
 
     config = load_config(args.config)
 
-    # ONE client for ALL models — this is the demo moment
+    base = openai_client_base_url(config)
+    print(f"OpenAI client base_url: {base}")
+    # ONE client for ALL models — PAT or CLI profile token (see openai_api_key)
     client = OpenAI(
-        base_url=f"{config['workspace_host']}/serving-endpoints",
-        api_key=config.get("databricks_token") or None,
+        base_url=base,
+        api_key=openai_api_key(config),
     )
 
     endpoints_cfg = config["endpoints"]

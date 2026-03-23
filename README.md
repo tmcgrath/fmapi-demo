@@ -177,5 +177,5 @@ databricks serving-endpoints delete demo-claude-ab-test --profile fevm-demo-clas
 | System tables empty | Wait 30 min; check `system.serving.endpoint_usage` directly |
 | Inference tables empty | Wait 1 hour; verify `ai_gateway.inference_table_config.enabled = true` |
 | `system.ai_gateway.usage` not found | AI Gateway system tables may be in Preview; check workspace feature flags |
-| OpenAI SDK auth error | Verify `databricks_token` in config.yaml; ensure PAT has serving permissions |
+| OpenAI SDK auth error | Set `databricks_token` in config.yaml **or** leave it blank and use `databricks_cli_profile` after `databricks auth login` (`lib/databricks_auth.py` resolves the token). |
 | Dashboard shows no data | Filters may be too narrow; try removing date filter or expanding range |

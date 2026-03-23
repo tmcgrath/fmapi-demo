@@ -13,6 +13,9 @@ databricks_cli_profile: "fevm-demo-classic"
 # Personal access token (or leave blank to use CLI profile auth)
 databricks_token: ""
 
+# OpenAI SDK base URL = workspace_host + this path (try /serving-endpoints/v1 if requests fail)
+openai_serving_base_path: "/serving-endpoints"
+
 # --- SQL Warehouse ---
 sql_warehouse_id: "<your-warehouse-id>"
 
